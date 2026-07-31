@@ -1,0 +1,28 @@
+# Agent metadata
+.zcode/
+
+# Session / 敏感数据
+data/session.json
+*.session.json
+
+# 日志
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# 环境变量
+.env
+
+# 系统文件
+.DS_Store
+Thumbs.db

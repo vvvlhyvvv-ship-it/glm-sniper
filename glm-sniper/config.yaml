@@ -1,0 +1,87 @@
+# ==========================================
+# 智谱 GLM Coding Plan 代抢程序 v2.2 配置
+# ==========================================
+
+mode: "dry_run"                # dry_run(演习) / live(实战)
+
+target:
+  plan: "lite"
+  page_url: "https://www.bigmodel.cn/glm-coding"
+  api_base: "https://www.bigmodel.cn"
+
+schedule:
+  target_time: "10:00"
+  early_start_minutes: 10
+  high_freq_seconds_before: 30
+
+polling:
+  low_freq_interval: 5000
+  high_freq_interval: 120       # 120ms/次
+  max_poll_after_target: 30
+  jitter_percent: 20
+
+engine:
+  server_idempotency_confirmed: false  # 抓包确认后改 true，否则强制单路
+  concurrency: 1                       # 默认 1（单路）；确认幂等后可改 2-3
+  stagger_mode: "performance"          # performance(同时) / resilient(150ms错峰)
+  probe_strategy: "dedicated"          # 默认 dedicated，验证后切 pre_order
+  fail_threshold: 5
+  circuit_reset_seconds: 30
+  fallback_after_fail: 5
+
+tls:
+  impersonate: "chrome124"
+  fallback_impersonate: "chrome120"
+
+time_sync:
+  ntp_server: "ntp.aliyun.com"
+  ntp_probe_count: 5
+  ema_alpha: 0.3
+  prefer_response_timestamp: true
+
+connection:
+  warmup_connections: 5
+  warmup_timeout: 5.0
+  verify_reuse: true
+
+timeout:
+  warmup:    { connect: 3.0, read: 5.0 }
+  low_freq:  { connect: 1.0, read: 2.0 }
+  high_freq: { connect: 0.8, read: 1.5 }
+  submit:    { connect: 1.0, read: 3.0 }
+
+browser:
+  headless: false
+  viewport: [1920, 1080]
+  locale: "zh-CN"
+  timezone: "Asia/Shanghai"
+  fallback_warmup: true
+
+session:
+  path: "data/session.json"
+  validate_before_hours: 1
+  pre_flight_check: true
+  emergency_relogin: true
+  refresh_token_support: false
+
+proxy:
+  enabled: false
+  pool_file: ""
+
+notification:
+  desktop: true
+  sound: true
+  sound_file: "assets/alert.wav"
+
+logging:
+  level: "INFO"
+  file: "logs/sniper.log"
+  rotation: "10 MB"
+  retention: 5
+  ms_timestamp: true
+  redact_secrets: true
+
+resource_monitor:
+  enabled: true
+  sample_interval: 0.5
+  snapshot_file: "logs/resource.csv"

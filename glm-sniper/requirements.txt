@@ -1,0 +1,20 @@
+# === 抢购核心 ===
+httpx[http2]>=0.27.0        # HTTP 客户端（主力）
+# curl-cffi>=0.7.0          # TLS 指纹伪装（Windows 需编译安装，可选）
+
+# === 登录/兜底 ===
+patchright>=1.40.0          # Playwright 反检测分支
+
+# === 基础设施 ===
+ntplib>=0.4.0               # NTP 时间同步
+pyyaml>=6.0                 # YAML 解析
+pydantic>=2.0               # 配置模型
+pydantic-settings>=2.0      # 环境变量支持
+loguru>=0.7.0               # 毫秒戳日志
+transitions>=0.9.0          # 状态机
+
+# === 通知 ===
+winotify>=1.1.0             # Windows Toast 通知
+
+# === 工具 ===
+psutil>=5.9.0               # 资源监控
